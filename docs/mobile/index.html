@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-LJOi/UbI+qJHXwtVxg0V9bytZomkaP56CuYluD58fs0='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-HdJ135AFxNg+5Ow9aSsS7IRmN0hzKWJxdbSkvqUvMf8='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -570,12 +570,12 @@
     }
   </style>
 </head>
-<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.13" data-version-code="112">
+<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.14" data-version-code="113">
   <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
   <div class="m-wrap">
     <header class="m-header">
       <h1>
-        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.13</small></span>
+        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.14</small></span>
         <span id="mobile-sync-badge" class="status-pill pill-warn" role="status" aria-live="polite">尚未同步</span>
       </h1>
       <p class="sub">
@@ -4991,8 +4991,21 @@
       if (blockedNorms.has(normLow)) continue;
       const openCount = Math.max(0, Number(ch.open_count || 0));
       const dwellSeconds = Math.max(0, Number(ch.dwell_seconds || 0));
-      const turnMomCnt = turns.filter(t => t && String(t.speaker || '').toLowerCase() === 'mom').length;
-      const momReplyCount = Math.max(Math.max(0, Number(ch.mom_reply_count || 0)), turnMomCnt);
+      const turnMomCnt = turns.filter(t => {
+        if (!t || String(t.speaker || '').toLowerCase() !== 'mom') return false;
+        const tsMs = Number(t.ts_ms || t.timestamp_ms || 0);
+        return tsMs <= 0 || !todayKey || getTaipeiDateKey(tsMs) === todayKey;
+      }).length;
+      const staleMomCnt = turns.filter(t => {
+        if (!t || String(t.speaker || '').toLowerCase() !== 'mom') return false;
+        const tsMs = Number(t.ts_ms || t.timestamp_ms || 0);
+        return todayKey > '2026-10-05' && tsMs > 0 && getTaipeiDateKey(tsMs) < todayKey;
+      }).length;
+      let rawMomReply = Math.max(0, Number(ch.mom_reply_count || 0));
+      if (turnMomCnt === 0 && staleMomCnt > 0) {
+        rawMomReply = Math.max(0, rawMomReply - staleMomCnt);
+      }
+      const momReplyCount = Math.max(rawMomReply, turnMomCnt);
       const lateNightVisitCount = Math.max(0, Number(ch.late_night_visit_count || 0));
       const unsentCount = Math.max(0, Number(ch.unsent_count || 0));
       const cDates = recentDates[title] || recentDates[normLow] || [];
