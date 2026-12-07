@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-HdJ135AFxNg+5Ow9aSsS7IRmN0hzKWJxdbSkvqUvMf8='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-GCAKt0PylK3ESRGENqMVMlPgra6DEJQq6ZNJKoO+Zig='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -570,12 +570,12 @@
     }
   </style>
 </head>
-<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.14" data-version-code="113">
+<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.15" data-version-code="114">
   <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
   <div class="m-wrap">
     <header class="m-header">
       <h1>
-        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.14</small></span>
+        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.15</small></span>
         <span id="mobile-sync-badge" class="status-pill pill-warn" role="status" aria-live="polite">尚未同步</span>
       </h1>
       <p class="sub">
@@ -1425,6 +1425,8 @@
     '特有職業：舞姬', '舞姬', 'Lineage W',
     '裁切和旋轉', '裁切／旋轉', '裁切/旋轉', '馬賽克／模糊', '馬賽克/模糊', '馬賽克和模糊',
     '鈴聲／來電答鈴', '鈴聲/來電答鈴', '鈴聲與來電答鈴', '前往LINE MUSIC',
+    'logo', 'Logo', 'LOGO', '公司標誌', '上傳圖片或檔案', 'ValidateNumber', '重產驗證碼',
+    'CARHFC', '和潤聊天室',
   ]);
 
   const CHAT_MENU_NOISE_ITEMS = new Set([
@@ -1464,6 +1466,8 @@
     '特有職業：舞姬', '舞姬', 'Lineage W',
     '裁切和旋轉', '裁切／旋轉', '裁切/旋轉', '馬賽克／模糊', '馬賽克/模糊', '馬賽克和模糊',
     '鈴聲／來電答鈴', '鈴聲/來電答鈴', '鈴聲與來電答鈴', '前往LINE MUSIC',
+    'logo', 'Logo', 'LOGO', '公司標誌', '上傳圖片或檔案', 'ValidateNumber', '重產驗證碼',
+    'CARHFC', '和潤聊天室',
   ]);
 
   function isNonChatSubScreenOrMenuTitle(label) {
@@ -1630,12 +1634,13 @@
   function isSystemNoiseAlertItem(item) {
     if (!item || typeof item !== 'object') return true;
     const id = String(item.alert_id || '').trim();
-    if (id === 'seed_phone_setup_verified' || id === 'phone_1791110436906_195203264') return true;
+    if (id === 'seed_phone_setup_verified' || id === 'phone_1791110436906_195203264' || id === 'phone_1796633523855_3327403' || id === 'llm_audit_2026-12-07_logo' || id === 'llm_audit_2026-12-07_CARHFC') return true;
     if (isSamsungRecentsFalsePositiveItem(item)) return true;
     const aType = String(item.alert_type || item.event_type || '').trim();
     const title = String(item.chat_title || '').trim();
     const sender = String(item.sender_name || item.sender || '').trim();
     const summary = String(item.conversation_summary || item.summary || item.snippet || '').trim();
+    if (title.toLowerCase() === 'logo' || summary.includes('ValidateNumber') || summary.includes('重產驗證碼') || summary.includes('按 Shift 加 Enter 可換行')) return true;
     if (title === '【測試告警】林老師飆股VIP帶單群') return true;
     if ((title === '長輩防詐守護盾' || sender === '長輩防詐守護盾') && (summary.includes('【測試告警】') || summary.includes('防詐守護盾推播連線正常'))) {
       return true;
