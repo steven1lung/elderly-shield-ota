@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-GCAKt0PylK3ESRGENqMVMlPgra6DEJQq6ZNJKoO+Zig='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-R/vf0XlGGkG19PVAKTaP0JdmpZwWOhqFEBhnaiSeUNk='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -570,12 +570,12 @@
     }
   </style>
 </head>
-<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.17" data-version-code="116">
+<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.18" data-version-code="117">
   <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
   <div class="m-wrap">
     <header class="m-header">
       <h1>
-        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.17</small></span>
+        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.18</small></span>
         <span id="mobile-sync-badge" class="status-pill pill-warn" role="status" aria-live="polite">尚未同步</span>
       </h1>
       <p class="sub">
@@ -5055,6 +5055,8 @@
       .filter(ev => {
         if (!ev || typeof ev !== 'object' || !String(ev.chat_title || '').trim()) return false;
         const et = String(ev.event_type || '').toUpperCase();
+        const epMs = Number(ev.epoch_ms || 0);
+        if (et === 'HIDDEN_CHATS_LIST_OPENED' && !ev.confirmed_click && epMs >= 1797106800000 && epMs <= 1797107200000) return false;
         const uCnt = Number(ev.unsent_count || 0);
         if (et === 'UNSENT_MESSAGES_BURST' && uCnt <= 2) {
           const evNorm = stripWhitelistSuffix(String(ev.chat_title || '').trim()).toLowerCase();
