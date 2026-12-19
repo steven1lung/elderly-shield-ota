@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VuayuPxwkB4Gj1X5jFULqsnb834OlECww8bnA05bogY='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-g5A5mqJjPesGgNnP7cCOukoMC7zIItmzzYRmtPYRfj8='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -570,12 +570,12 @@
     }
   </style>
 </head>
-<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.23" data-version-code="122">
+<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.24" data-version-code="123">
   <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
   <div class="m-wrap">
     <header class="m-header">
       <h1>
-        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.23</small></span>
+        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.24</small></span>
         <span id="mobile-sync-badge" class="status-pill pill-warn" role="status" aria-live="polite">尚未同步</span>
       </h1>
       <p class="sub">
@@ -1427,6 +1427,8 @@
     '鈴聲／來電答鈴', '鈴聲/來電答鈴', '鈴聲與來電答鈴', '前往LINE MUSIC',
     'logo', 'Logo', 'LOGO', '公司標誌', '上傳圖片或檔案', 'ValidateNumber', '重產驗證碼',
     'CARHFC', '和潤聊天室',
+    '生日好友', '生日的好友', '今日壽星', '近期壽星', '即將過生日的好友', '變更生日設定',
+    '您目前將生日設為隱藏。要向所有人公開並和好友們一起慶祝嗎？',
   ]);
 
   const CHAT_MENU_NOISE_ITEMS = new Set([
@@ -1469,6 +1471,8 @@
     '鈴聲／來電答鈴', '鈴聲/來電答鈴', '鈴聲與來電答鈴', '前往LINE MUSIC',
     'logo', 'Logo', 'LOGO', '公司標誌', '上傳圖片或檔案', 'ValidateNumber', '重產驗證碼',
     'CARHFC', '和潤聊天室',
+    '生日好友', '生日的好友', '今日壽星', '近期壽星', '即將過生日的好友', '變更生日設定',
+    '您目前將生日設為隱藏。要向所有人公開並和好友們一起慶祝嗎？',
   ]);
 
   function isNonChatSubScreenOrMenuTitle(label) {
@@ -1500,6 +1504,7 @@
     if (t.includes('在聊天室中收發過的照片及影片將顯示於此') || t.includes('歡迎使用記事本功能，與好友分享重要資訊')) return true;
     if (/^連動日期\s*\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(t)) return true;
     if (t.includes('透過此服務可接收LINE好友的訊息') || t === '可存取的權限' || t === '解除連動' || t === '連動中的應用程式') return true;
+    if (/^\[(?:FB|Facebook)\]\s*(?:交友建議|你可能認識的人|生日提醒|活動提醒|社團動態|.+\s*(?:分享了(?:\s*\d+\s*(?:張|則|段|支|部|個|篇)\s*)?(?:新)?(?:內容|貼文|一則貼文|相片|照片|影片|連結|限時動態|直播|記憶|動態|Reel)|發[佈布]了(?:\s*\d+\s*(?:張|則|段|支|部|個|篇)\s*)?(?:新)?(?:新貼文|一則貼文|貼文|影片|相片|照片|限時動態|直播|動態|Reel)|新增了(?:\s*\d+\s*(?:張|則|段|支|部|個|篇)\s*)?(?:新)?(?:限時動態|相片|照片|影片|貼文|動態)|更新了(?:他的|她的|自己的)?(?:大頭貼照|封面相片|個人檔案相片|近況|狀態)|正在直播|曾直播|回應了你的(?:貼文|留言|相片|照片|限時動態)|在(?:你的)?(?:貼文|相片|照片|影片)上?留言|對你的(?:貼文|留言|相片|照片)表達了心情|說你的(?:貼文|留言|相片|照片)讚|標註了你|在(?:貼文|留言|相片|照片)中提(?:及|到)了你|今天生日|提出了交友邀請|接受了你的交友邀請))$/i.test(t)) return true;
     return false;
   }
 
