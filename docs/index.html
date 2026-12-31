@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-g5A5mqJjPesGgNnP7cCOukoMC7zIItmzzYRmtPYRfj8='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-7Ujf4SBwbXU74nLDzz0jXNj+F89xJPoeeqUjZhBO7r4='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -570,12 +570,12 @@
     }
   </style>
 </head>
-<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.32" data-version-code="131">
+<body id="mobileGuardianPage" data-page="mobile-guardian" data-release-version="v1.1.33" data-version-code="132">
   <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
   <div class="m-wrap">
     <header class="m-header">
       <h1>
-        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.32</small></span>
+        <span>📱 長輩防詐隨身守護頁 <small class="m-ver-tag">v1.1.33</small></span>
         <span id="mobile-sync-badge" class="status-pill pill-warn" role="status" aria-live="polite">尚未同步</span>
       </h1>
       <p class="sub">
@@ -4577,7 +4577,7 @@
     const fpRemovedSet = new Set();
     for (const candidate of [chatTitle, senderName]) {
       const clean = String(candidate || '').trim();
-      if (clean && clean !== '未知對話' && clean !== '未知聯絡人' && clean !== '系統通知' && clean !== '手機系統安全防篡改監測' && clean !== '系統每日 21:00 日報' && clean !== '系統每週排程摘要' && !clean.startsWith('🚨') && !clean.startsWith('🔒') && !clean.startsWith('⚠️') && !clean.startsWith('⏰') && !clean.startsWith('📋') && !clean.startsWith('📊') && !clean.startsWith('🤖') && !clean.startsWith('🧠') && !clean.startsWith('手機系統') && !isNonChatSubScreenOrMenuTitle(clean)) {
+      if (clean && clean !== '未知對話' && clean !== '未知聯絡人' && clean !== '系統通知' && clean !== '手機系統安全防篡改監測' && clean !== '系統每日 21:00 日報' && clean !== '系統每週排程摘要' && !clean.startsWith('🚨') && !clean.startsWith('🔒') && !clean.startsWith('⚠️') && !clean.startsWith('⏰') && !clean.startsWith('📋') && !clean.startsWith('📊') && !clean.startsWith('🤖') && !clean.startsWith('🧠') && !clean.startsWith('手機系統') && !isNonChatSubScreenOrMenuTitle(clean) && !isGenericCallerPlaceholder(clean)) {
         if (!fpList.includes(clean)) fpList.push(clean);
         if (!wlList.includes(clean)) wlList.push(clean);
         fpRemovedSet.add(clean);
@@ -4732,7 +4732,7 @@
     const toRemove = new Set();
     for (const candidate of [chatTitle, senderName]) {
       const clean = String(candidate || '').trim();
-      if (clean && clean !== '未知對話' && clean !== '未知聯絡人' && clean !== '系統通知' && clean !== '手機系統安全防篡改監測' && clean !== '系統每日 21:00 日報' && clean !== '系統每週排程摘要' && !clean.startsWith('🚨') && !clean.startsWith('🔒') && !clean.startsWith('⚠️') && !clean.startsWith('⏰') && !clean.startsWith('📋') && !clean.startsWith('📊') && !clean.startsWith('🤖') && !clean.startsWith('🧠') && !clean.startsWith('手機系統') && !isNonChatSubScreenOrMenuTitle(clean)) {
+      if (clean && clean !== '未知對話' && clean !== '未知聯絡人' && clean !== '系統通知' && clean !== '手機系統安全防篡改監測' && clean !== '系統每日 21:00 日報' && clean !== '系統每週排程摘要' && !clean.startsWith('🚨') && !clean.startsWith('🔒') && !clean.startsWith('⚠️') && !clean.startsWith('⏰') && !clean.startsWith('📋') && !clean.startsWith('📊') && !clean.startsWith('🤖') && !clean.startsWith('🧠') && !clean.startsWith('手機系統') && !isNonChatSubScreenOrMenuTitle(clean) && !isGenericCallerPlaceholder(clean)) {
         if (!blockedList.includes(clean)) blockedList.push(clean);
         toRemove.add(clean);
       }
@@ -4866,6 +4866,8 @@
     '通話', '通話中', '來電', '來電中', '撥出通話', '正在通話', '語音通話', '視訊通話',
     '電話', '一般電話', '未知通話', '陌生通話', '陌生通話對象',
     '一般電話（未知來電者）', '一般電話（系統未提供來電者）', '通話中對象', '未知來電',
+    '未接電話', '未接來電', '未接語音通話', 'missed call', 'missed calls',
+    '[來電] 未接電話', '[來電] 未接來電', '[來電] 未知來電',
     'call', 'ongoing call', 'incoming call', 'dialing', 'phone',
   ]);
 
@@ -5630,16 +5632,18 @@
               wlBtn.textContent = '✅ 白名單';
               wlBtn.addEventListener('click', () => quickAddMobileRadarWhitelist(it.chat_title));
               btns.appendChild(wlBtn);
-              const blkBtn = document.createElement('button');
-              blkBtn.type = 'button';
-              blkBtn.className = 'danger m-btn-xs';
-              blkBtn.textContent = '🧨 封鎖刪除';
-              blkBtn.addEventListener('click', async () => {
-                if (await requestConfirmAction(`確定遠端封鎖並刪除「${it.chat_title}」嗎？`)) {
-                  blockAndDeleteMobileChat('', it.chat_title, it.chat_title);
-                }
-              });
-              btns.appendChild(blkBtn);
+              if (!/^\[(?:來電|通話)\]/.test(String(it.chat_title || '').trim())) {
+                const blkBtn = document.createElement('button');
+                blkBtn.type = 'button';
+                blkBtn.className = 'danger m-btn-xs';
+                blkBtn.textContent = '🧨 封鎖刪除';
+                blkBtn.addEventListener('click', async () => {
+                  if (await requestConfirmAction(`確定遠端封鎖並刪除「${it.chat_title}」嗎？`)) {
+                    blockAndDeleteMobileChat('', it.chat_title, it.chat_title);
+                  }
+                });
+                btns.appendChild(blkBtn);
+              }
               row.appendChild(btns);
             }
             radarNodes.push(row);
@@ -5800,16 +5804,18 @@
         for (const sf of suspFindings.slice(0, 15)) {
           const roomName = String(sf.chat_title || sf.sender_name || '').trim();
           if (!roomName) continue;
-          const blkBtn = document.createElement('button');
-          blkBtn.type = 'button';
-          blkBtn.className = 'danger m-btn-sm';
-          blkBtn.textContent = `🧨 遠端封鎖並刪除「${roomName}」`;
-          blkBtn.addEventListener('click', async () => {
-            if (await requestConfirmAction(`確定遠端封鎖並刪除「${roomName}」嗎？`)) {
-              blockAndDeleteMobileChat('', roomName, roomName);
-            }
-          });
-          actionRow.appendChild(blkBtn);
+          if (!/^\[(?:來電|通話)\]/.test(roomName)) {
+            const blkBtn = document.createElement('button');
+            blkBtn.type = 'button';
+            blkBtn.className = 'danger m-btn-sm';
+            blkBtn.textContent = `🧨 遠端封鎖並刪除「${roomName}」`;
+            blkBtn.addEventListener('click', async () => {
+              if (await requestConfirmAction(`確定遠端封鎖並刪除「${roomName}」嗎？`)) {
+                blockAndDeleteMobileChat('', roomName, roomName);
+              }
+            });
+            actionRow.appendChild(blkBtn);
+          }
           const fpBtn = document.createElement('button');
           fpBtn.type = 'button';
           fpBtn.className = 'secondary m-btn-sm';
@@ -6304,7 +6310,9 @@
 
             actionsRow.appendChild(btnFp);
             if (!isBlockedMarked) {
-              actionsRow.appendChild(btnBlockDelete);
+              if (!/^\[(?:來電|通話)\]/.test(chatTitle)) {
+                actionsRow.appendChild(btnBlockDelete);
+              }
             }
           }
           actionsRow.appendChild(shareLink);
